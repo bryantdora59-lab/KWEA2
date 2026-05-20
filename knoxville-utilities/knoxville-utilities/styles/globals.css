@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-display: 'Syne', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --bg-deep:    #080c08;
+  --bg-panel:   #101510;
+  --bg-card:    #141a14;
+  --bg-raised:  #1c241c;
+  --border:     rgba(74, 222, 128, 0.12);
+  --border-mid: rgba(74, 222, 128, 0.22);
+  --volt:       #4ade80;
+  --volt-dim:   rgba(74, 222, 128, 0.15);
+  --volt-mid:   rgba(74, 222, 128, 0.35);
+  --ember:      #fb923c;
+  --sky:        #38bdf8;
+  --purple:     #a78bfa;
+  --text-1:     #e8f0e8;
+  --text-2:     #8ca48c;
+  --text-3:     #5a745a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-family: var(--font-body); background: var(--bg-deep); color: var(--text-1); }
+
+body {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(74, 222, 128, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 30% at 80% 80%, rgba(251, 146, 60, 0.04) 0%, transparent 50%);
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--volt-mid); }
+
+/* Glow text */
+.glow-text {
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.4), 0 0 40px rgba(74, 222, 128, 0.15);
+}
+
+/* Card component */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card:hover {
+  border-color: var(--border-mid);
+}
+
+/* Stat pill */
+.stat-pill {
+  font-family: var(--font-mono);
+  background: var(--volt-dim);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  color: var(--volt);
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-high {
+  background: rgba(251, 146, 60, 0.15);
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  color: #fb923c;
+}
+
+.badge-mid {
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  color: #fbbf24;
+}
+
+.badge-low {
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  color: var(--volt);
+}
+
+/* Recharts custom */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-raised) !important;
+  border: 1px solid var(--border-mid) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+}
+
+/* Animate in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.4s ease both;
+}
+
+/* Range input */
+input[type='range'] {
+  accent-color: var(--volt);
+}
+
+/* Select */
+select {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-radius: 8px;
+  padding: 8px 32px 8px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234ade80' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--volt-mid);
+}
+
+/* Checkbox */
+input[type='checkbox'] {
+  accent-color: var(--volt);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--volt);
+  color: #080c08;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #22c55e;
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.35);
+}
+
+.btn-ghost {
+  background: var(--bg-raised);
+  color: var(--text-2);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--text-1);
+  border-color: var(--border-mid);
+}
+
+.btn-ghost.active {
+  color: var(--volt);
+  border-color: var(--volt-mid);
+  background: var(--volt-dim);
+}
